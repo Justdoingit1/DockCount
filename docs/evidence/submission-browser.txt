@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\access.spec.ts:5:1 › public samples are scoped, cannot call private routes, and resist stale writes (581ms)
+  ok 2 tests\submission.spec.ts:8:1 › review links serve the DC 247 evidence, video ranges and chapters without an account (3.0s)
+  ok 3 tests\submission.spec.ts:92:1 › public walkthrough reaches the split receipt, resets and pays all three independently (10.1s)
+
+  3 passed (26.3s)

@@ -1,0 +1,21 @@
+✔ integer shannons, limits, duplicate terms and strict command schemas (35.7023ms)
+✔ signature receipt, hash and secret isolation, no payment at dispatch (93.3178ms)
+✔ all accepted with unequal amounts to the shannon (15.4161ms)
+✔ all declined, missing, no photos, one release per original hold (78.3144ms)
+✔ dispute requires distinct consent and does not block intact goods (34.4843ms)
+✔ expiry closes payment, leaves goods disputed (19.816ms)
+✔ expiry before arrival, no release (8.2949ms)
+✔ partial funding, one failed payer and open invoice not counted as released (21.4135ms)
+✔ supplier node independently cancels and stale acceptance is blocked (16.6302ms)
+✔ ambiguous payer status never treated as paid or released (59.3783ms)
+✔ concurrent submissions, lost settlement response, database restart and retry (3054.0335ms)
+✔ role, binding, old approval and sample isolation (81.2924ms)
+✔ entering the walkthrough renews only an unused expired guest window (100.1262ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5892.4236

@@ -1,0 +1,117 @@
+{
+  "network": "Fiber · local devnet",
+  "order": "DC 246",
+  "approved": "3000000000",
+  "retry": 409,
+  "lots": [
+    {
+      "name": "Tomatoes",
+      "amount": "1000000000",
+      "invoice": "Paid",
+      "payment": "Success",
+      "fee": "0",
+      "reference": "0x0302e75b5aae",
+      "checked": 1797458398123
+    },
+    {
+      "name": "Cucumbers",
+      "amount": "1000000000",
+      "invoice": "Paid",
+      "payment": "Success",
+      "fee": "0",
+      "reference": "0x86eabcbd86c2",
+      "checked": 1797458398127
+    },
+    {
+      "name": "Peppers",
+      "amount": "1000000000",
+      "invoice": "Cancelled",
+      "payment": "Failed",
+      "fee": "0",
+      "reference": "0x50077cf675ac",
+      "checked": 1797458410199
+    }
+  ],
+  "events": [
+    {
+      "at": 1797458363150,
+      "who": "Market Lane",
+      "message": "Approved version 1 for Mia Chen"
+    },
+    {
+      "at": 1797458371170,
+      "who": "Mia Chen",
+      "message": "Confirmed arrival and requested holds"
+    },
+    {
+      "at": 1797458371245,
+      "who": "DockCount",
+      "message": "Lot 01 · Pending · Open/Inflight"
+    },
+    {
+      "at": 1797458371282,
+      "who": "DockCount",
+      "message": "Lot 02 · Pending · Open/Inflight"
+    },
+    {
+      "at": 1797458371319,
+      "who": "DockCount",
+      "message": "Lot 03 · Pending · Open/Inflight"
+    },
+    {
+      "at": 1797458371950,
+      "who": "DockCount",
+      "message": "Lot 01 · Held · Received/Inflight"
+    },
+    {
+      "at": 1797458371955,
+      "who": "DockCount",
+      "message": "Lot 02 · Held · Received/Inflight"
+    },
+    {
+      "at": 1797458371960,
+      "who": "DockCount",
+      "message": "Lot 03 · Held · Received/Inflight"
+    },
+    {
+      "at": 1797458371961,
+      "who": "DockCount",
+      "message": "All holds verified"
+    },
+    {
+      "at": 1797458397165,
+      "who": "Mia Chen",
+      "message": "01 accepted · 02 accepted · 03 Damaged"
+    },
+    {
+      "at": 1797458398123,
+      "who": "DockCount",
+      "message": "Lot 01 · Paid · Paid/Success"
+    },
+    {
+      "at": 1797458398127,
+      "who": "DockCount",
+      "message": "Lot 02 · Paid · Paid/Success"
+    },
+    {
+      "at": 1797458398546,
+      "who": "Mia Chen",
+      "message": "Repeated confirmation blocked · no new payment requested"
+    },
+    {
+      "at": 1797458409161,
+      "who": "Orchard Supply",
+      "message": "Lot 03 · agreed to return · Driver taking carton back."
+    },
+    {
+      "at": 1797458409190,
+      "who": "DockCount",
+      "message": "Lot 03 · Pending · Cancelled/Inflight"
+    },
+    {
+      "at": 1797458410199,
+      "who": "DockCount",
+      "message": "Lot 03 · Released · Cancelled/Failed"
+    }
+  ]
+}

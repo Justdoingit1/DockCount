@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102e29" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Follow a three-carton delivery across two local Fiber nodes, replay it yourself and inspect the recorded outcomes."
+    />
+    <title>DockCount · The DC 247 delivery</title>
+    <link rel="icon" href="/brand/favicon.svg" />
+    <link rel="stylesheet" href="/brand/tokens.css" />
+    <link rel="stylesheet" href="review.css" />
+    <script defer src="review.js"></script>
+  </head>
+  <body>
+    <nav>
+      <a href="/"
+        ><img
+          width="182"
+          height="32"
+          alt="DockCount home"
+          src="/brand/dockcount-ink.svg" /></a
+      ><a class="try" href="/try"
+        >Try a delivery <span aria-hidden="true">↗</span></a
+      >
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <small>CREATIVES ONCHAIN &nbsp; / &nbsp; DC 247</small>
+          <h1>One damaged carton. Two payments.</h1>
+          <p>
+            Can a grocer’s staff pay a supplier for the good cartons while the
+            owner is away? Follow one order across two local Fiber nodes.
+          </p>
+          <div class="cue" aria-label="Jump to a scene">
+            <button data-at="4"><time>0:04</time>Owner sets the limit</button>
+            <button data-at="19">
+              <time>0:19</time>Supplier checks three holds
+            </button>
+            <button data-at="31">
+              <time>0:31</time>Receiver flags the peppers
+            </button>
+            <button data-at="43">
+              <time>0:43</time>Payment before the return
+            </button>
+            <button data-at="63">
+              <time>1:03</time>Repeated request blocked
+            </button>
+            <button data-at="68"><time>1:08</time>Check both nodes</button>
+          </div>
+        </div>
+        <div class="player">
+          <video
+            aria-label="DC 247 recorded delivery with explanatory titles"
+            controls
+            playsinline
+            preload="auto"
+            poster="cover.jpg"
+            src="stream.mp4"
+          >
+            <track
+              kind="chapters"
+              src="chapters.vtt"
+              srclang="en"
+              label="Delivery"
+            />
+          </video>
+          <div class="media">
+            <span>Local Fiber recording · 1:23</span
+            ><a href="dockcount.mp4">Full HD with sound</a>
+          </div>
+          <details>
+            <summary>Read the walkthrough</summary>
+            <p>
+              Market Lane approves Mia Chen to receive three cartons from
+              Orchard Supply, each worth 10 CKB. Approval alone moves nothing.
+              After Mia confirms arrival, three independent holds are verified.
+              The supplier can now unload.
+            </p>
+            <p>
+              Mia accepts the tomatoes and cucumbers and records a crushed
+              corner on the peppers. She confirms the payee and the 20 CKB
+              amount. The first two invoices settle while the third stays held.
+              Repeating that confirmation returns HTTP 409. The supplier agrees
+              to take the peppers back.
+            </p>
+            <p>
+              DockCount cancels the original hold and checks the buyer and
+              supplier records. The buyer’s failed payment on the cancelled
+              invoice confirms the release. There is no refund transfer. The
+              receipt records 20 paid, 10 released, zero still held and zero
+              routing fees.
+            </p>
+          </details>
+          <p><a href="/pitch/">Watch the product pitch</a> · 2:36</p>
+        </div>
+      </section>
+      <section class="pair">
+        <div>
+          <small>01 &nbsp; / &nbsp; HANDS ON</small>
+          <h2>Try a different outcome</h2>
+          <p>
+            The <a href="/try">interactive delivery</a> simulates payments in a
+            private browser session. You can play each role without an account
+            or wallet.
+          </p>
+          <ol>
+            <li>
+              Continue as receiver. Confirm arrival and wait for three holds.
+            </li>
+            <li>
+              Accept tomatoes and cucumbers. Flag damaged peppers and review the
+              two accepted lots.
+            </li>
+            <li>
+              Confirm 20 CKB. Continue as supplier and agree to the return.
+              Check the receipt.
+            </li>
+            <li>
+              Start over. Accept all three to pay 30 CKB, or dispute the peppers
+              and leave only 10 CKB under review.
+            </li>
+          </ol>
+        </div>
+        <div class="sheet">
+          <small
+            >02 &nbsp; / &nbsp; RECORDED RESULT &nbsp; · &nbsp; DC 247</small
+          >
+          <h2>20 paid. 10 released.</h2>
+          <p>
+            Each lot held 10 CKB before the receiver made a decision. Both nodes
+            had to agree on the outcome.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Carton</th>
+                <th>Invoice</th>
+                <th>Buyer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Tomatoes</th>
+                <td>Paid</td>
+                <td>Success</td>
+              </tr>
+              <tr>
+                <th>Cucumbers</th>
+                <td>Paid</td>
+                <td>Success</td>
+              </tr>
+              <tr>
+                <th>Peppers</th>
+                <td>Cancelled</td>
+                <td>Failed</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The buyer’s last attempt failed after cancellation. The original 10
+            CKB was released. Nothing remains held.
+          </p>
+          <a href="dc247.json">Read the sanitized event log</a>
+        </div>
+      </section>
+      <footer>
+        <p>
+          People decide what to keep. DockCount controls settlement. Fiber
+          handles the conditional payments.
+        </p>
+        <a href="/receipts"
+          >Explore five other deliveries <span aria-hidden="true">→</span></a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

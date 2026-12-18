@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DockCount · The pitch by Creatives Onchain</title>
+<meta name="description" content="How a grocery store can pay its supplier for two cartons and send one back. A Fiber demonstration, the market, proposed pricing and the first Toronto pilot.">
+<meta property="og:title" content="DockCount · Pay for what you keep">
+<meta property="og:image" content="https://dockcount.netlify.app/pitch/cover.jpg">
+<meta property="og:url" content="https://dockcount.netlify.app/pitch/">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/brand/tokens.css">
+<link rel="stylesheet" href="/review/review.css">
+<link rel="stylesheet" href="pitch.css">
+<script defer src="player.js"></script></head>
+<body>
+<nav><a href="/"><img width="182" height="32" src="/brand/dockcount-ink.svg" alt="DockCount home"></a><a class="try" href="/try">Try a delivery <span aria-hidden="true">↗</span></a></nav>
+<main>
+<section class="hero">
+<div class="intro">
+<small>CREATIVES ONCHAIN &nbsp; / &nbsp; THE PITCH</small>
+<h1>Three cartons.<br>One goes back.</h1>
+<p>How can a grocer pay for the two good cartons while the owner is away? See the delivery, the business model and our first steps in Toronto.</p>
+<div class="cue" role="group" aria-label="Pitch chapters"><button type="button" data-at="0.0"><time datetime="PT0.0S">0:00</time>The damaged carton</button>
+<button type="button" data-at="22.92"><time datetime="PT22.92S">0:22</time>What DockCount does</button>
+<button type="button" data-at="29.76"><time datetime="PT29.76S">0:29</time>A delivery on Fiber</button>
+<button type="button" data-at="69.48"><time datetime="PT69.48S">1:09</time>Proof from both nodes</button>
+<button type="button" data-at="78.8"><time datetime="PT78.8S">1:18</time>First customers and market size</button>
+<button type="button" data-at="106.72"><time datetime="PT106.72S">1:46</time>Pricing and revenue</button>
+<button type="button" data-at="124.96"><time datetime="PT124.96S">2:04</time>The first Toronto pilot</button>
+</div>
+</div>
+<div>
+<video src="dockcount-pitch.mp4" poster="cover.jpg" preload="metadata" controls playsinline aria-label="DockCount pitch with narration">
+<track kind="captions" src="captions.vtt" srclang="en" label="English">
+</video>
+<div class="media"><span>2:36 · English narration</span><a href="dockcount-pitch.mp4" download="DockCount-Pitch.mp4">Download MP4</a></div>
+<details class="details"><summary>Read the transcript</summary><p><span class="stamp">0:00   /   The damaged carton</span>Three cartons arrive at a grocery store. The tomatoes and cucumbers look good. The peppers are crushed. The owner’s away. The driver has another stop. Should one damaged carton hold up the whole payment? At some suppliers, the shop pays the full invoice today and waits for a credit on the next delivery. Now someone has to chase that adjustment.</p>
+<p><span class="stamp">0:22   /   What DockCount does</span>We’re Creatives Onchain. We built DockCount so grocers can pay for what they keep, right at the door.</p>
+<p><span class="stamp">0:29   /   A delivery on Fiber</span>Here’s a delivery we ran on two local Fiber nodes. The owner picks the supplier, names the receiver, and approves a limit of thirty CKB. When the truck arrives, DockCount creates a separate Fiber hold invoice for each carton. The supplier can check all three holds before unloading. Mia accepts the tomatoes and cucumbers. She flags the peppers and records the crushed corner. One confirmation pays Orchard Supply twenty CKB. Only the last ten are still on hold. The supplier agrees to the return. The driver takes the peppers back, and the shop gets its ten back without a refund transfer.</p>
+<p><span class="stamp">1:09   /   Proof from both nodes</span>Both nodes confirm the result. Two payments succeeded. One hold was cancelled. Repeating the confirmation didn’t pay the supplier twice.</p>
+<p><span class="stamp">1:18   /   First customers and market size</span>Who would use this first? Independent grocers in Toronto who pay on delivery and rely on staff to check the goods. Canada has over fifteen thousand grocery locations with employees. More than fifty-six hundred are in Ontario. We need to find out how many pay at the door. Our starting point is the Ontario Food Terminal. It lists twenty warehouse tenants. One wholesaler could introduce us to several stores on the same route.</p>
+<p><span class="stamp">1:46   /   Pricing and revenue</span>We’d test charging the store one U.S. dollar per completed delivery. The supplier keeps the full payment for accepted goods. Ten stores taking three deliveries a week would generate thirty dollars a week. That’s fifteen hundred and sixty dollars a year, before costs, on one route.</p>
+<p><span class="stamp">2:04   /   The first Toronto pilot</span>After the hackathon, we’ll ask one dispatcher and one grocer to walk us through a recent return. We’ll replay it with development balances and time the driver’s wait and the bookkeeping. We’ll expand only if both sides choose a second delivery, the buyer would pay the fee, and the supplier can keep the channel funded. Run a produce route in Toronto? Bring us one difficult delivery. Try DockCount and see what changes when the good cartons get paid for first.</p>
+</details>
+</div>
+</section>
+<section class="pair">
+<div>
+<small>THE DELIVERY &nbsp; / &nbsp; DC 247</small>
+<h2>What the recording shows</h2>
+<p>The screen recording follows an order on two local Fiber development nodes. The supplier received 20 CKB and the store recovered the remaining 10 CKB. A repeated confirmation was blocked.</p>
+<div class="links"><a href="/review/">Full delivery demo</a><a href="/review/dc247.json">Payment evidence</a></div>
+<p>The browser exercise simulates payments. The delivery scenes illustrate the example. The narration uses a synthetic voice.</p>
+</div>
+<div class="sheet"><small>MARKET RESEARCH</small><h2>Why start in Toronto?</h2><ol>
+<li><a href="https://www.mrdairy.com/faq">Mr. Dairy’s credit policy</a> gives a Toronto example of how a return can affect the next invoice.</li>
+<li><a href="https://ised-isde.canada.ca/app/ixb/cis/businesses-entreprises/4451?lang=eng&amp;wbdisable=true">Canadian Industry Statistics</a> counts 15,708 grocery locations with employees in Canada in 2025, including 5,614 in Ontario. The number of independent stores paying on delivery is still unknown.</li>
+<li>The <a href="https://www.oftb.com/">Ontario Food Terminal Board</a> lists 20 warehouse tenants. We plan to approach one wholesaler about a pilot.</li>
+</ol>
+<p>We would test US$1 per completed delivery. At three deliveries per week for each of ten stores, that would be US$1,560 a year before costs. The app collects no fee today.</p></div>
+</section>
+<footer><p>See how a full acceptance, a return and a dispute affect the receipt.</p><a href="/receipts">Explore five deliveries →</a></footer>
+</main></body></html>

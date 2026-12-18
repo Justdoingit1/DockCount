@@ -1,0 +1,5 @@
+DC 241 Damaged carton 20 paid 10 released 0 held 0 fees
+DC 242 Accepted in full 28 paid 0 released 0 held 0 fees
+DC 243 One crate missing 15 paid 8 released 0 held 0 fees
+DC 244 Substitution agreed 26 paid 0 released 0 held 0 fees
+DC 245 Entire delivery returned 0 paid 22 released 0 held 0 fees

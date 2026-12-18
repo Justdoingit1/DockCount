@@ -1,0 +1,5 @@
+Worker exited after settlement RPC before local acknowledgement.
+Recovery sent one settlement for the untouched second lot. First was already settled. [
+  [ '0x2191bbead69a', 'Paid', 'Success' ],
+  [ '0xd1079fcbbf8b', 'Paid', 'Success' ]
+]

@@ -1,0 +1,72 @@
+Local devnet · accepted
+0xcd7796d29ca0/Paid/Success 0x953cb5c40ce1/Paid/Success 0x3f750fa81830/Paid/Success {
+  paid: 3000000000n,
+  held: 0n,
+  released: 0n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · declined
+0x6f12b643c7bc/Cancelled/Failed 0x98fd8233213f/Cancelled/Failed 0x3f9d9d64276e/Cancelled/Failed {
+  paid: 0n,
+  held: 0n,
+  released: 3000000000n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · disputed
+0x1525412850d5/Paid/Success 0x49a7be0e4570/Paid/Success 0xdfdb95140f5b/Cancelled/Failed {
+  paid: 2000000000n,
+  held: 0n,
+  released: 1000000000n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · unequal
+0x91602e4c9cc0/Paid/Success 0xd97ba46d9797/Paid/Success 0x69d904161ffa/Cancelled/Failed {
+  paid: 815000001n,
+  held: 0n,
+  released: 300000000n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · external
+0xa8e1a504dab0/Cancelled/Failed 0x4d934bb57c38/Cancelled/Failed 0x20084be7a562/Cancelled/Failed {
+  paid: 0n,
+  held: 0n,
+  released: 3000000000n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · partial
+0x3f53dfd9d6c9/Cancelled/Failed 0xd4a4a69ca5ca/Cancelled/Failed 0x162944301e7e/None/None {
+  paid: 0n,
+  held: 0n,
+  released: 2000000000n,
+  unfunded: 1000000000n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · restart
+0x791b00af0cf4/Paid/Success 0x38b71c815f20/Paid/Success 0xc3a549f7fc6e/Cancelled/Failed {
+  paid: 2000000000n,
+  held: 0n,
+  released: 1000000000n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}
+Local devnet · deadline
+0x6abc7929d122/Paid/Success 0x275f699a4091/Paid/Success 0x06972d3d26a9/Cancelled/Failed {
+  paid: 2000000000n,
+  held: 0n,
+  released: 1000000000n,
+  unfunded: 0n,
+  pending: 0n,
+  fees: 0n
+}

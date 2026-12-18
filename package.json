@@ -1,0 +1,48 @@
+{
+  "name": "dockcount",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/main.ts",
+    "dev": "vite build && node --watch --env-file-if-exists=.env server/main.ts --dev",
+    "seed": "node --env-file-if-exists=.env server/main.ts --seed",
+    "sample": "node server/main.ts --public",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts",
+    "integration": "node --env-file-if-exists=.devnet/fiber.env --env-file-if-exists=.env tests/live.ts",
+    "fiber": "node --env-file=.devnet/access.env --env-file=.devnet/fiber.env scripts/connected.mjs",
+    "scenarios": "node --env-file=.devnet/fiber.env tests/scenarios-live.ts",
+    "crash": "node --env-file=.devnet/fiber.env tests/crash-live.ts",
+    "expiry": "node --env-file=.devnet/fiber.env tests/expiry-live.ts",
+    "record": "node scripts/record.mjs",
+    "e2e": "playwright test",
+    "assets": "node scripts/assets.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "4.3.6",
+    "sharp": "0.34.5",
+    "express": "5.2.1",
+    "express-rate-limit": "8.3.1",
+    "helmet": "8.1.0",
+    "lucide-react": "0.577.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/node": "24.12.0",
+    "@types/express": "5.0.6",
+    "vite": "7.3.2",
+    "typescript": "5.9.3",
+    "@playwright/test": "1.58.2",
+    "@axe-core/playwright": "4.11.1",
+    "prettier": "3.8.1",
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 tests\archive.spec.ts:28:1 › recorded deliveries, navigation and paired outcomes (9.4s)
+
+  1 passed (14.3s)

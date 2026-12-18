@@ -1,0 +1,27 @@
+
+Running 22 tests using 1 worker
+
+  ok  1 tests\access.spec.ts:5:1 › public samples are scoped, cannot call private routes, and resist stale writes (398ms)
+  ok  2 tests\access.spec.ts:73:1 › authorization on every order, evidence, CSV and change (523ms)
+  ok  3 tests\access.spec.ts:121:1 › mobile safe area, slow confirmation, dispute and mutual release (5.3s)
+  ok  4 tests\archive.spec.ts:28:1 › recorded deliveries, navigation and paired outcomes (9.0s)
+  ok  5 tests\archive.spec.ts:108:1 › expired delivery recovers and issue notes cannot auto-submit (6.4s)
+  ok  6 tests\landing.spec.ts:18:3 › one delivery scene, role explanation and matching receipt · 1440 (2.6s)
+  ok  7 tests\landing.spec.ts:18:3 › one delivery scene, role explanation and matching receipt · 390 (1.6s)
+  ok  8 tests\landing.spec.ts:108:1 › Open app reaches the right service, including old delivery links (1.6s)
+  ok  9 tests\landing.spec.ts:131:1 › a missed MP4 falls back to WebM (598ms)
+  ok 10 tests\landing.spec.ts:141:1 › blocked media leaves the photograph, explanation and delivery link usable (969ms)
+  ok 11 tests\landing.spec.ts:159:1 › reduced motion loads only the poster until Play (598ms)
+  ok 12 tests\landing.spec.ts:173:1 › manual pause and scene survive phone rotation (1.2s)
+  ok 13 tests\landing.spec.ts:198:1 › compact windows show the purpose and the main action together (625ms)
+  ok 14 tests\private.spec.ts:64:1 › three sessions · local simulation (16.7s)
+  ok 15 tests\private.spec.ts:169:1 › large order, long supplier and failure feedback (2.8s)
+  ok 16 tests\sample.spec.ts:45:3 › sample 1440 (10.9s)
+  ok 17 tests\sample.spec.ts:45:3 › sample 1024 (6.8s)
+  ok 18 tests\sample.spec.ts:45:3 › sample 390 (8.2s)
+  ok 19 tests\sample.spec.ts:45:3 › sample 360 (7.2s)
+  ok 20 tests\sample.spec.ts:120:1 › direct entry and recorded receipt (5.5s)
+  ok 21 tests\submission.spec.ts:8:1 › review links serve the DC 247 evidence, video ranges and chapters without an account (4.6s)
+  ok 22 tests\submission.spec.ts:100:1 › public walkthrough reaches the split receipt, resets and pays all three independently (11.2s)
+
+  22 passed (2.0m)

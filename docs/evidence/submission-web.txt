@@ -1,0 +1,26 @@
+200 /healthz
+200 /
+200 /try
+200 /receipts/DC-241
+200 /assets/index-Fc56R3WC.js
+200 /assets/index-BDHkPxAb.css
+302 /app
+404 /api/private/orders
+200 /review/
+200 /review/dc247.json
+200 /review/chapters.vtt
+200 /review/cover.jpg
+200 /review/review.js
+200 /review/review.css
+206 /review/dockcount.mp4
+206 /review/stream.mp4
+206 /film/cartons.mp4
+206 /film/cartons-mobile.mp4
+200 /review/dockcount.mp4
+Public links, content and byte ranges verified. No write requests were made.
+http://127.0.0.1:4420/
+http://127.0.0.1:4420/try
+http://127.0.0.1:4420/review/
+http://127.0.0.1:4420/review/dockcount.mp4
+http://127.0.0.1:4420/review/dc247.json
+http://127.0.0.1:4420/receipts

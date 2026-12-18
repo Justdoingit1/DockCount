@@ -1,0 +1,38 @@
+[build]
+  publish = "public"
+  command = "node --check server.mjs && node --check netlify/functions/guest.mjs"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@netlify/database"]
+
+[[redirects]]
+  from = "/try"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/receipts"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/receipts/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/example"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"

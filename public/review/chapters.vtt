@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:04.000
+The shop owner is away. One carton arrives crushed. Who gets paid?
+
+00:04.000 --> 00:11.000
+SHOP OWNER · Set a limit of 30 CKB. Only Mia can receive this order. The owner sets the supplier, prices and delivery window. Approval sends nothing.
+
+00:11.000 --> 00:19.000
+RECEIVER · The truck arrives. Mia confirms arrival. DockCount requests a separate Fiber hold for each carton. 3 cartons at 10 CKB
+
+00:19.000 --> 00:24.000
+SUPPLIER · Can we unload? Orchard Supply can see all three holds. Each invoice is received and payment is in flight. 30 CKB reserved
+
+00:24.000 --> 00:31.000
+RECEIVER · Keep the good ones. Mia checks the tomatoes and cucumbers. She can accept either carton at the agreed price. No wallet key needed.
+
+00:31.000 --> 00:36.000
+RECEIVER · A corner is crushed. Mia flags the peppers and records the damage. Only this carton needs a supplier decision. 10 CKB in question
+
+00:36.000 --> 00:43.000
+RECEIVER · Confirm 20 CKB. Mia reviews the exact amount and payee. DockCount settles only the two accepted lots. 2 independent invoices
+
+00:43.000 --> 00:50.000
+SUPPLIER · Payment comes first. Both accepted lots have settled. The supplier can review the damaged carton with 20 CKB already paid. 10 CKB still held
+
+00:50.000 --> 00:57.000
+SUPPLIER · Take the carton back. The supplier agrees to the return. DockCount cancels the original hold and checks both nodes. No refund transfer
+
+00:57.000 --> 01:03.000
+SHOP OWNER · One shared receipt. Orchard Supply keeps 20 CKB. The remaining 10 CKB is available to the shop again. 0 CKB still held
+
+01:03.000 --> 01:08.000
+AUDIT HISTORY · What if Mia taps twice? We sent the original confirmation again. DockCount rejected it with HTTP 409. No second payment
+
+01:08.000 --> 01:15.000
+NODE RECORDS · Check both sides. Two invoices show Paid and both payments show Success. The cancelled one shows Failed on the buyer’s node. 3 distinct references
+
+01:15.000 --> 01:23.000
+DC 247 used two local Fiber nodes. The public walkthrough simulates payments.

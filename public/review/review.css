@@ -1,0 +1,293 @@
+@font-face {
+  font-family: DM;
+  src: url(/fonts/DMSans_400Regular.ttf);
+}
+@font-face {
+  font-family: DM;
+  src: url(/fonts/DMSans_700Bold.ttf);
+  font-weight: 700;
+}
+@font-face {
+  font-family: Mono;
+  src: url(/fonts/DMMono_400Regular.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  width: min(90%, 1380px);
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.5 DM,
+    sans-serif;
+}
+a,
+button,
+summary {
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+a:hover,
+summary:hover {
+  color: var(--confirmed);
+}
+nav,
+footer,
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+nav {
+  height: 88px;
+  border-bottom: 1px solid var(--rule);
+}
+nav img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.try {
+  font-size: 16px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 13px 20px;
+  text-decoration: none;
+}
+.try:hover {
+  background: var(--confirmed);
+  color: white;
+}
+.try span {
+  margin-left: 10px;
+}
+section {
+  display: grid;
+  gap: 6%;
+  padding: clamp(36px, 4vw, 68px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hero {
+  grid-template-columns: 32% 1fr;
+  column-gap: 5%;
+  align-items: start;
+}
+small,
+time {
+  font:
+    14px/1.4 Mono,
+    monospace;
+  color: var(--muted);
+}
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.058em;
+  margin: 15px 0;
+}
+h1 {
+  font-size: clamp(40px, 3.85vw, 57px);
+}
+h2 {
+  font-size: clamp(32px, 2.8vw, 43px);
+}
+p {
+  color: var(--muted);
+  margin: 16px 0 22px;
+}
+.cue button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 43px;
+  font:
+    16px/1.3 DM,
+    sans-serif;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+  text-align: left;
+}
+.cue button:hover,
+.cue button[aria-current] {
+  background: var(--sage);
+}
+.cue button[aria-current] {
+  font-weight: 700;
+}
+.cue button[aria-current] time {
+  color: var(--review);
+}
+video {
+  background: var(--ink);
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+}
+.media {
+  font-size: 15px;
+  color: var(--muted);
+  padding: 14px 0;
+}
+.media a,
+footer a {
+  flex: none;
+  color: var(--ink);
+}
+summary {
+  font-size: 16px;
+}
+.pair {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.pair > div:first-child {
+  padding: 28px 0;
+}
+.sheet {
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+thead th {
+  font:
+    14px Mono,
+    monospace;
+  color: var(--muted);
+}
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+tbody td {
+  color: var(--confirmed);
+}
+tbody tr:last-child td {
+  color: var(--review);
+  border-bottom: 1px dashed var(--rule);
+}
+ol {
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 12px;
+  padding-left: 6px;
+}
+footer {
+  padding: 20px 0 40px;
+}
+footer p {
+  max-width: 58ch;
+}
+:focus-visible {
+  outline: 3px solid var(--confirmed);
+  outline-offset: 4px;
+}
+@media (max-width: 950px) {
+  .hero {
+    row-gap: 18px;
+  }
+  body {
+    font-size: 16px;
+    max-width: 750px;
+  }
+  section {
+    grid-template-columns: 1fr !important;
+    gap: 25px;
+    padding: 32px 0;
+  }
+  .intro {
+    display: contents;
+  }
+  .intro small {
+    order: -3;
+  }
+  h1 {
+    order: -2;
+    margin: -10px 0 0;
+    max-width: 18ch;
+  }
+  .intro p {
+    order: -1;
+    margin: -8px 0 0;
+  }
+  .cue {
+    order: 2;
+  }
+  .cue button {
+    min-height: 48px;
+  }
+  .pair > div:first-child {
+    padding: 0;
+  }
+  footer {
+    display: block;
+  }
+}
+@media (max-width: 530px) {
+  nav {
+    height: 72px;
+  }
+  nav img {
+    width: 135px;
+  }
+  .try {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .try span {
+    margin-left: 4px;
+  }
+  small,
+  time {
+    font-size: 12px;
+  }
+  .media {
+    font-size: 13px;
+  }
+  .media span {
+    max-width: 23ch;
+  }
+  .sheet {
+    padding: 22px 16px;
+  }
+  table {
+    font-size: 14px;
+  }
+  .sheet small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  nav img {
+    width: 115px;
+  }
+  .try span {
+    display: none;
+  }
+  table {
+    font-size: 13px;
+  }
+}

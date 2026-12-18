@@ -1,0 +1,21 @@
+:root {
+  --ink: #102e29;
+  --paper: #f7f5eb;
+  --sheet: #fffef9;
+  --sage: #ebece1;
+  --rule: #d2d6c8;
+  --muted: #46625a;
+  --signal: #ff713d;
+  --confirmed: #116644;
+  --confirmed-bg: #ddebdd;
+  --review: #993e19;
+  --review-bg: #fadcc8;
+  --error: #982f2b;
+  --error-bg: #fdebe7;
+  --control-radius: 6px;
+  --sheet-radius: 10px;
+  --control-height: 48px;
+  --measure: 1280px;
+  --motion: 160ms;
+}
+@media (prefers-reduced-motion: reduce) { :root { --motion: 0ms; } }

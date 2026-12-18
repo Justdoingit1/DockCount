@@ -1,0 +1,12 @@
+.hero > div, .pair > div { min-width: 0 }
+.cue button { min-height: 46px }
+.hero .media { flex-wrap: wrap }
+.hero .media a { flex: 0 1 auto }
+.links { display:flex; gap:1em; flex-wrap:wrap }
+.details > p { margin: 1em 0 }
+.details summary { padding: .4em 0 }
+.details .stamp { color:var(--muted); font: 14px Mono,monospace; display:block; margin:.8em 0 }
+.pair li { color:var(--muted); margin-bottom:1.2em }
+.pair a { color:var(--ink) }
+.sheet p:last-child { margin-bottom:0 }
+@media(max-width:530px){ .media { gap:6px }.cue button{ font-size:15px } .hero h1{ font-size:clamp(35px,9vw,44px) } }
