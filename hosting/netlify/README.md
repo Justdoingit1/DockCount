@@ -30,5 +30,5 @@ The first command reads public links, checks byte ranges and compares both video
 For browser checks set PUBLIC_URL and BASE_URL to the same HTTPS origin without a trailing slash. Run the following after installing Playwright Chromium.
 
 ```sh
-npx playwright test submission.spec.ts access.spec.ts landing.spec.ts -g "public samples|review links|public walkthrough|one delivery scene"
+npx playwright test submission.spec.ts access.spec.ts landing.spec.ts entry.spec.ts pitch.spec.ts -g "public samples|review links|public walkthrough|one delivery scene|Open app reaches|guest links|receipts open|failed delivery load|Pitch plays"
 ```

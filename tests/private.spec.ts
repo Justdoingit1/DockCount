@@ -8,14 +8,15 @@ const live = !!process.env.LIVE_BROWSER;
 const folder = process.env.CAPTURES || "test-results/screens";
 mkdirSync(folder, { recursive: true });
 const root = process.env.DATA_DIR || ".data";
-const passwords = live
-  ? parseEnv(
-      readFileSync(
-        resolve(process.env.DOCK_LAB || ".devnet", "access.env"),
-        "utf8",
-      ),
-    )
-  : JSON.parse(readFileSync(resolve(root, "demo/sign-in.json"), "utf8"));
+const readPasswords = () =>
+  live
+    ? parseEnv(
+        readFileSync(
+          resolve(process.env.DOCK_LAB || ".devnet", "access.env"),
+          "utf8",
+        ),
+      )
+    : JSON.parse(readFileSync(resolve(root, "demo/sign-in.json"), "utf8"));
 async function snap(p: Page, n: string) {
   await p.evaluate(() => document.fonts.ready);
   await expect(p.locator(".environment")).toHaveCount(0);
@@ -42,6 +43,7 @@ async function snap(p: Page, n: string) {
 const btn = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true });
 async function sign(p: Page, id: string) {
+  const passwords = readPasswords();
   await p.goto("/orders");
   await p.getByLabel("Account").fill(id);
   await p
@@ -80,6 +82,9 @@ test(
       sign(receiver, "mia"),
       sign(supplier, "orchard"),
     ]);
+    await owner.goto("/");
+    await owner.getByRole("link", { name: "Open app", exact: true }).click();
+    await expect(owner).toHaveURL(/\/orders$/);
     await owner.getByText("New order").click();
     const ref = "DC " + String(Date.now()).slice(-7);
     await owner.getByLabel("Order reference").fill(ref);

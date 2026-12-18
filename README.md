@@ -2,7 +2,7 @@
 
 **Pay the supplier for the cartons you keep.** A grocer approves three cartons at 10 CKB each. At delivery, the tomatoes and cucumbers look good. The peppers arrive crushed. The supplier receives 20 CKB for the two good cartons while both sides decide what to do with the peppers. When they agree to a return, the last 10 CKB is released to the buyer.
 
-[Open DockCount](https://dockcount.netlify.app/) · [Try a delivery](https://dockcount.netlify.app/try) · [Pitch](https://dockcount.netlify.app/pitch/) · [Fiber demo](https://dockcount.netlify.app/review/) · [Review guide](docs/Judging.md)
+**[Open the app without signing in](https://dockcount.netlify.app/try)** · [Homepage](https://dockcount.netlify.app/) · [Pitch](https://dockcount.netlify.app/pitch/) · [Fiber demo](https://dockcount.netlify.app/review/) · [Review guide](docs/Judging.md)
 
 Creatives Onchain built DockCount for independent grocers and produce suppliers. Each lot has its own Nervos Fiber hold invoice. The public walkthrough simulates payments. The 83-second demo records a separate run on two local Fiber development nodes. [Inspect the paired outcomes and rejected replay](docs/evidence/recording-247.json) or [browse five recorded deliveries](https://dockcount.netlify.app/receipts).
 
@@ -12,13 +12,12 @@ Use Node.js 24.13 or later in the 24 series and npm. From the repository root ru
 
 ```sh
 npm ci
-npm run build
-node start.mjs public
+npm start
 ```
 
-Open [the app](http://127.0.0.1:4319/) or [the review page](http://127.0.0.1:4319/review/). No wallet, account or configuration file is needed. Stop the server with Ctrl+C.
+Open [the app](http://127.0.0.1:4317/try) or [the review page](http://127.0.0.1:4317/review/). The first start builds the frontend if needed. Both `npm start` and `npm run dev` open the guest service by default. No wallet, account or configuration file is needed. Stop the server with Ctrl+C. After pulling updated code, run `npm run build` before restarting.
 
-For [private accounts](#clean-installation) use port 4317. For a [fresh Fiber lab](#fresh-fiber-lab-on-windows-x64) use port 4318. Keep the generated passwords, databases and node keys private.
+To run the guest service alongside the [optional private demo](#optional-private-demo), build once and use `node start.mjs public` on port 4319. A [fresh Fiber lab](#fresh-fiber-lab-on-windows-x64) uses port 4318. Keep generated passwords, databases and node keys private.
 
 ## Where to look
 
@@ -37,7 +36,6 @@ For [private accounts](#clean-installation) use port 4317. For a [fresh Fiber la
 2. Accept tomatoes and cucumbers. Flag peppers as damaged. Keep or change the prepared note. A photo is optional. Review the proposed split and confirm 20 CKB.
 3. Continue as supplier. Agree to return or dispute. In a dispute either the owner or supplier can propose release or payment. The other must agree to the same outcome before the cutoff. A timeout leaves the commercial issue unresolved.
 4. Inspect the receipt, action history and paired network observations. Print or download the CSV. Use Start over to try keeping all three lots. The receipt book is independent of your choices.
-5. For private orders sign in, create a new reference, enter one to five individually named lots, set the delivery window, review and approve. The receiver can open the assigned order from their list or the owner’s assignment link. The supplier can independently verify “Ready to unload”. A link alone gives no authority. Void before arrival to revise an order. Reapproval creates a new version and invalidates the old link.
 
 ## Homepage
 
@@ -64,20 +62,18 @@ npm ci
 npm run check
 npm test
 npm run build
-npm run seed
-npm start
+node start.mjs public
 ```
 
-Open http://127.0.0.1:4317 and read .data\demo\sign-in.json locally for randomly generated demo passwords. Running seed again preserves them. npm run dev watches the server and frontend. npm run assets regenerates the icons and social card.
-
-For the standalone sample, start a different terminal with no private configuration.
-
-```powershell
-$env:PORT="4319"
-npm run sample
-```
+Open [the guest delivery](http://127.0.0.1:4319/try). Use `npm run dev` for automatic rebuilds during development. Use `npm run assets` to regenerate the icons and social card.
 
 For hosting, use the included Dockerfile or build with npm ci and npm run build, then npm run sample. Set SITE_URL to the exact external HTTPS origin, preserve Host at the TLS reverse proxy and mount a private persistent DATA_DIR. Leave all node tokens and login credentials out of the sample environment. The public startup flag takes priority over MODE and never constructs a connected service. Serve the Node process because a static upload of dist alone lacks the order API. Run one server per SQLite database. The container expects /data writable by the node user and binds to port 4317 by default when configured with an HTTPS site. The Docker recipe was not executed on this machine.
+
+## Optional private demo
+
+For testing owner, receiver and supplier permissions, run `npm run demo` in a separate terminal with port 4317 free. Open [private orders](http://127.0.0.1:4317/orders) explicitly. Use the locally generated accounts in `.data/demo/sign-in.json` in separate browser profiles. The home page still opens the guest delivery for visitors who have no private session.
+
+The owner can approve up to five priced lots, set a delivery window and assign a receiver. The receiver can open the order from their list or the owner’s assignment link. The supplier can independently verify “Ready to unload”. A link alone gives no authority. Void before arrival to revise an order. Reapproval creates a new version and invalidates the old link.
 
 ## Fresh Fiber lab on Windows x64
 
@@ -136,6 +132,7 @@ npm test
 npx playwright install chromium
 # Start the private demo on 4317 and the public sample on 4319 first.
 $env:PUBLIC_URL="http://127.0.0.1:4319"
+$env:BASE_URL="http://127.0.0.1:4317"
 npm run e2e
 # With a fresh local lab running
 npm run integration

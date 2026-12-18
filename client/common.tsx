@@ -34,10 +34,10 @@ export function Header({
   session,
   trial,
 }: {
-  session: Session;
+  session?: Session;
   trial?: boolean;
 }) {
-  const u = session.user;
+  const u = session?.user;
   return (
     <header className="appHeader">
       <nav className="wrap">

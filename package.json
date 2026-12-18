@@ -8,9 +8,10 @@
   },
   "scripts": {
     "build": "vite build",
-    "start": "node --env-file-if-exists=.env server/main.ts",
-    "dev": "vite build && node --watch --env-file-if-exists=.env server/main.ts --dev",
-    "seed": "node --env-file-if-exists=.env server/main.ts --seed",
+    "start": "node --env-file-if-exists=.env server/main.ts --public",
+    "dev": "vite build && node --watch --env-file-if-exists=.env server/main.ts --public --dev",
+    "demo": "node --env-file-if-exists=.env server/main.ts --demo",
+    "seed": "node --env-file-if-exists=.env server/main.ts --demo --seed",
     "sample": "node server/main.ts --public",
     "check": "tsc --noEmit",
     "test": "node --test --test-concurrency=1 tests/*.test.ts",

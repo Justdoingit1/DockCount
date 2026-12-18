@@ -15,5 +15,5 @@ export default defineConfig({
   reporter: "list",
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: "node server/main.ts", port: 4317, reuseExistingServer: true },
+    : { command: "node server/main.ts --demo", port: 4317 },
 });

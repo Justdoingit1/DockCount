@@ -113,8 +113,9 @@ test("Open app reaches the right service, including old delivery links", async (
   await expect(open).toHaveAttribute("href", "/app");
   expect(await p.context().cookies()).toHaveLength(0);
   await open.click();
-  await expect(p).toHaveURL(/\/orders$/);
-  await expect(p.getByLabel("Account")).toBeVisible();
+  await expect(p).toHaveURL(/\/try$/);
+  await expect(p.getByText("Continue as receiver")).toBeVisible();
+  await expect(p.getByLabel("Account")).toHaveCount(0);
   if (process.env.PUBLIC_URL) {
     await p.goto(process.env.PUBLIC_URL);
     await expect(open).toHaveAttribute("href", "/app");

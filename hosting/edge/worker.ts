@@ -59,7 +59,9 @@ export default {
       return handle(req,visits(env.DB));
     }
     if(path==="/healthz")return json({mode:"public"});
-    if(path==="/app"||path==="/app/")return new Response(null,{status:302,headers:{Location:"/try"}});
+    if(/^\/(app|orders)\/?$/.test(path))return new Response(null,{status:302,headers:{Location:"/try"}});
+    if(/^\/(try|example|receipts(?:\/DC-\d+)?)\/$/.test(path))
+      return new Response(null,{status:302,headers:{Location:path.slice(0,-1)+url.search}});
     if(path==="/review")return new Response(null,{status:302,headers:{Location:"/review/"}});
     const guide=path==="/review/"||path==="/review/index.html";
     if(guide || ["/","/index.html","/try","/receipts","/example"].includes(path)||/^\/receipts\/DC-\d+$/.test(path)){

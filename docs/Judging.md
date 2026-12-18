@@ -6,6 +6,10 @@ Creatives Onchain built DockCount for independent grocers and their regular prod
 
 The public order uses simulated payments. The 83-second recording shows a separate run on two local Fiber development nodes.
 
+## Open the app
+
+Choose [Try a delivery](https://dockcount.netlify.app/try) and then **Continue as receiver**. You can complete the delivery, switch to the supplier and download the receipt in the same browser. No account or wallet is required.
+
 ## Run the public build locally
 
 Use Node 24.13 or later in the 24 series. In the project root run the following commands. On Windows, npm.cmd also works.

@@ -60,7 +60,7 @@ function shell(html) {
 }
 const html = shell(await (await get("/")).text());
 assert(html.includes('property="og:url" content="' + origin.origin + "/"));
-for (const path of ["/try", "/receipts/DC-241"])
+for (const path of ["/try", "/try/", "/receipts", "/receipts/DC-241"])
   assert.equal(
     digest(shell(await (await get(path)).text())),
     digest(html),
@@ -71,7 +71,8 @@ for (const path of html.match(/\/assets\/[\w.-]+\.(?:css|js)/g) || []) {
   assert.match(res.headers.get("content-type"), /css|javascript/);
   await res.arrayBuffer();
 }
-assert.equal((await get("/app", 302)).headers.get("location"), "/try");
+for (const path of ["/app", "/app/", "/orders", "/orders/"])
+  assert.equal((await get(path, 302)).headers.get("location"), "/try");
 assert.deepEqual(
   (await get("/api/private/orders", 404)).headers
     .get("cache-control")

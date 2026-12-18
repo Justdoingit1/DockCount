@@ -20,7 +20,9 @@ import type { Actor } from "../shared/model.ts";
 
 const mode = process.argv.includes("--public")
   ? "public"
-  : process.env.MODE || "demo";
+  : process.argv.includes("--demo")
+    ? "demo"
+    : process.env.MODE || "public";
 if (!["public", "demo", "fiber"].includes(mode)) throw Error("Invalid mode");
 const port = Number(process.env.PORT || 4317),
   site = new URL(process.env.SITE_URL || "http://127.0.0.1:" + port);
@@ -31,6 +33,18 @@ if (
   throw Error("Use HTTPS");
 const host =
   mode === "public" && site.protocol === "https:" ? "0.0.0.0" : "127.0.0.1";
+// Accept either loopback spelling locally, but never mix origins on a write.
+const allowedHosts = new Set([site.host]);
+if (
+  site.protocol === "http:" &&
+  ["localhost", "127.0.0.1"].includes(site.hostname)
+) {
+  for (const name of ["localhost", "127.0.0.1"]) {
+    const local = new URL(site);
+    local.hostname = name;
+    allowedHosts.add(local.host);
+  }
+}
 const dir = resolve(process.env.DATA_DIR || ".data", mode);
 mkdirSync(dir, { recursive: true, mode: 0o700 });
 const random = () => randomBytes(32).toString("hex");
@@ -96,6 +110,9 @@ if (process.argv.includes("--seed")) {
 if (process.argv.includes("--dev")) {
   const { build } = await import("vite");
   await build({ build: { watch: {}, emptyOutDir: false } });
+} else if (!existsSync("dist/index.html")) {
+  const { build } = await import("vite");
+  await build();
 }
 const app = express();
 const started = Date.now();
@@ -173,16 +190,26 @@ function issue(res: Response, s: Service, actor: Actor, scope?: string) {
 app.use("/api", (req, res, next) => {
   res.set("Cache-Control", "private, no-store");
   if (
-    req.headers.host !== site.host ||
+    !allowedHosts.has(req.headers.host || "") ||
     (req.method !== "GET" &&
-      (req.headers.origin !== site.origin || req.get("X-DockCount") !== "1"))
+      (req.headers.origin !== site.protocol + "//" + req.headers.host ||
+        req.get("X-DockCount") !== "1"))
   )
     throw new Problem("Use the configured site address and refresh.", 403);
   next();
 });
-app.get("/app", (_req, res) =>
-  res.redirect(mode === "public" ? "/try" : "/orders"),
-);
+app.get("/app", (_req, res) => {
+  res.set("Cache-Control", "private, no-store");
+  res.redirect(priv ? "/api/open" : "/try");
+});
+if (priv) {
+  // Only /api requests receive the scoped private session cookie.
+  app.get("/api/open", (req, res) =>
+    res.redirect(session(req, priv) ? "/orders" : "/try"),
+  );
+} else {
+  app.get("/orders", (_req, res) => res.redirect("/try"));
+}
 app.get("/api/session", (req, res) => {
   let c = session(req, sample);
   // Only a fresh visit to /try can rotate an unused guest window. Keep prior records until normal expiry.

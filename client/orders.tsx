@@ -26,7 +26,7 @@ import { api, route, errorText } from "./api";
 import type { Session } from "./api";
 import { Banner, Money, GoodsIcon } from "./common";
 
-export function SignIn({ session }: { session: Session }) {
+export function SignIn() {
   const [reveal, setReveal] = useState(false),
     [err, error] = useState(""),
     [busy, set] = useState(false);
@@ -38,65 +38,56 @@ export function SignIn({ session }: { session: Session }) {
       <div className="credentials">
         <small>PRIVATE ACCESS</small>
         <h1>Sign in</h1>
-        {session.mode === "public" ? (
-          <>
-            <p>Open a delivery to see how receiving works.</p>
-            <a className="button" href="/try">
-              Try a delivery
-            </a>
-          </>
-        ) : (
-          <form
-            className="fields"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              set(true);
-              try {
-                await api(
-                  "signin",
-                  Object.fromEntries(new FormData(e.currentTarget)),
-                );
-                location.reload();
-              } catch (e) {
-                error(errorText(e));
-                set(false);
-              }
-            }}
-          >
-            <p>Use your assigned account to open deliveries.</p>
+        <form
+          className="fields"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            set(true);
+            try {
+              await api(
+                "signin",
+                Object.fromEntries(new FormData(e.currentTarget)),
+              );
+              location.reload();
+            } catch (e) {
+              error(errorText(e));
+              set(false);
+            }
+          }}
+        >
+          <p>Use your assigned account to open deliveries.</p>
+          <label>
+            Account
+            <input
+              name="id"
+              required
+              autoComplete="username"
+              autoCapitalize="none"
+            />
+          </label>
+          <div className="secret">
             <label>
-              Account
-              <input
-                name="id"
-                required
-                autoComplete="username"
-                autoCapitalize="none"
-              />
+              Password
+              <span className="passwordField">
+                <input
+                  name="password"
+                  type={reveal ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                />
+              </span>
             </label>
-            <div className="secret">
-              <label>
-                Password
-                <span className="passwordField">
-                  <input
-                    name="password"
-                    type={reveal ? "text" : "password"}
-                    required
-                    autoComplete="current-password"
-                  />
-                </span>
-              </label>
-              <button
-                type="button"
-                aria-label={reveal ? "Hide characters" : "Show characters"}
-                onClick={() => setReveal(!reveal)}
-              >
-                {reveal ? <EyeOff size={19} /> : <Eye size={19} />}
-              </button>
-            </div>
-            <Banner error={err} />
-            <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-          </form>
-        )}
+            <button
+              type="button"
+              aria-label={reveal ? "Hide characters" : "Show characters"}
+              onClick={() => setReveal(!reveal)}
+            >
+              {reveal ? <EyeOff size={19} /> : <Eye size={19} />}
+            </button>
+          </div>
+          <Banner error={err} />
+          <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        </form>
       </div>
     </main>
   );
